@@ -6,7 +6,6 @@ import {
   FieldValue
 } from "../config/firebase.js";
 
-// Check whether user belongs to chat
 async function isChatMember(
   chatId: number,
   userId: number

@@ -31,7 +31,6 @@ export async function createOrGetChat(
     return;
   }
 
-  // Sort IDs to avoid duplicate chats
   const ids: number[] = [Number(userAId), Number(userBId)].sort(
   (a: number, b: number) => a - b
 );
@@ -49,7 +48,6 @@ export async function createOrGetChat(
     return;
   }
 
-  // Check whether chat already exists
   const existingChat = await prisma.chat.findUnique({
     where: {
       userAId_userBId: {
@@ -67,7 +65,6 @@ export async function createOrGetChat(
     return;
   }
 
-  // Create new chat
   const chat = await prisma.chat.create({
     data: {
       userAId: ids[0],
